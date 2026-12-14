@@ -9,7 +9,7 @@
 # itamargilboa.com — map
 
 **What it is** · The website of Amsterdam artist Itamar Gilboa — a Nuxt 3 rebuild of his old Joomla site, so he can update his own content and leave GoDaddy/Joomla behind. Biography, news, projects (his artworks), contact.
-**Stack** · Nuxt 3.8.2 · Vue 3.3 · Tailwind · VAMS CMS (was Strapi on DigitalOcean) · Resend email · Netlify
+**Stack** · Nuxt 4.7 · Vue 3 · Tailwind 4 · VAMS CMS (was Strapi on DigitalOcean) · Resend email · Netlify
 **Status** · 🟡 rough — it works and is deployed, but for a *public artist site* the two things that matter most are essentially absent: **SEO** and **image optimization**. Content is also client-only rendered, so search engines and social previews see blank pages. Small, clean codebase; all high-value fixes.
 **Repo** · GitLab `Itamar_gilboa/itamargilboa` · work on branch `project-map-vams` (merge to `main` only when sure)
 **Hosting** · Netlify (`starlit-figolla-325428.netlify.app`) · content + images on DigitalOcean (Strapi + Spaces)
@@ -81,14 +81,14 @@ Grounded in the audit (file:line). Highest-value first.
 - [x] Images: `@nuxt/image` (Netlify Image CDN on Netlify, IPX locally) → WebP + `srcset` + lazy — done 14 Dec <!-- id:n2 -->
 - [x] Accessibility: real alt text on artwork (slideshow, biography, gallery, news), gallery thumbnails are buttons so the lightbox opens from the keyboard — done 14 Dec <!-- id:n3 -->
 - [ ] Fix the silent contact-form failure (surface errors to the user) <!-- id:n4 -->
-- [ ] Package-currency pass: minors done 2026-09-29; majors left = Nuxt 4, Tailwind 4, ESLint 9+ (flat config) <!-- id:n5 -->
+- [x] Package-currency pass: Nuxt 4.7, @nuxt/image 2, Tailwind 4 (Vite plugin), ESLint 10 with @nuxt/eslint — done 14 Dec. Keep it current: `yarn outdated` each visit <!-- id:n5 -->
 
 ## Roadmap — far future
 
 - [x] Sitemap + robots + JSON-LD (`Person` / `VisualArtwork`) structured data — done 14 Dec <!-- id:f1 -->
 - [ ] Contact form: honeypot + rate-limit (README's own MVP TODO) <!-- id:f2 -->
 - [x] Centralise the Strapi base URL in `runtimeConfig.public` instead of hardcoding in 5 files — done: `NUXT_PUBLIC_CMS_BASE_URL`, defaults to Strapi <!-- id:f3 -->
-- [ ] Replace the render-blocking Font Awesome CDN with the 2 needed inline SVGs; consolidate the font imports <!-- id:f4 -->
+- [x] Replace the render-blocking Font Awesome CDN with inline SVGs (`UiIcon`); Carrois Gothic from the head with `display=swap`; Open Sans dropped — done 14 Dec <!-- id:f4 -->
 - [ ] Decide one analytics stack (Umami vs the buggy GA plugin) and delete the other <!-- id:f5 -->
 - [ ] Remove the dead code: `sortedApiSlides`, the `lodash.partition` mismatch, unused assets, the stray backtick <!-- id:f6 -->
 - [x] **Strategic:** move this site off Strapi onto **VAMS** (code done 2026-09-29, branch `vams-cms`; prod cut-over pending, see diary) — one CMS for all of Itamar's content, under your control, off GoDaddy. Base URL is already env-driven (`f3`); remaining work = seed VAMS with his entry types + content, then add a Strapi→VAMS response-shape adapter in the fetches <!-- id:f7 -->
@@ -115,4 +115,10 @@ Grounded in the audit (file:line). Highest-value first.
 - Four local commits: content fetched on the server through `composables/useCms.js` (an unknown project slug is now a 404); `usePageSeo` per page; `server/routes/robots.txt.js` and `sitemap.xml.js` (fixed pages + every project with its images), JSON-LD `Person` and `VisualArtwork`; `@nuxt/image` with WebP, `srcset`, lazy loading and alt texts. New public env `NUXT_PUBLIC_SITE_URL` (default `https://itamargilboa.com`).
 - Checked in a browser against production VAMS: every page renders and hydrates without errors; the Food Chain page HTML now holds its text, title, description and 5 OG tags; its 20 images go from 6.9 MB of originals to about 0.9 MB of 640 px WebP, loaded lazily. A Netlify build (`NETLIFY=true`) writes the Image CDN allowlist for the bucket.
 - Not pushed. Left: Search Console (needs Itamar), and the slugs `ig-project-1` to `-9` (renaming needs redirects).
+
+### 2026-12-14 — packages current, faster first paint (branch `vams-cms`)
+- Hiren: "task 0 is move to vams", "keep the frontend packages updated", then the frontend SEO work. ClickUp: task 0 `123kjkdtqty` (move the live site to VAMS); the SEO task `123kjkdtqg4` now waits on it.
+- Packages, one commit each: minors; Nuxt 4.7 + @nuxt/image 2 (`.nvmrc` = 24, Nuxt 4.7 needs Node 22.22+ or 24.15+); ESLint 10 with @nuxt/eslint (flat config, lint clean; also: the contact form's Close button no longer submits, gtag sends `new Date()`, `lodash.partition` gone); Tailwind 4 as a Vite plugin (postcss, autoprefixer and the configs gone; checked side by side, same look).
+- Frontend: Font Awesome replaced by inline SVG, font loaded from the head, the desktop menu is in the server HTML (no pop-in), project videos scale on phones (the live site scrolls sideways there).
+- Lighthouse, mobile, Food Chain page: live 78 perf / 83 a11y / 8.0 MB / LCP 4.7 s; local production build 85 / 96 / 1.4 MB / LCP 3.5 s. Left: grey text contrast (a design choice), the Vimeo cookie.
 
