@@ -1,7 +1,7 @@
 <template>
     <div class="flex flex-row text-lg">
         <a v-for="link in links" :key="link.title" :href="link.href" :title="link.title" target="_blank">
-            <img class="social-icon-image" :src="link.icon" :alt="`${link.title} icon`" />
+            <img class="social-icon-image" :src="link.icon" :alt="`${link.title} icon`" >
         </a>
     </div>
 </template>

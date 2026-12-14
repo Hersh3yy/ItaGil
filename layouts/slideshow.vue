@@ -1,11 +1,13 @@
 <template>
-    <div class="relative">
-        <slot />
-        <LandingSlideshow class="cursor-pointer"/>
-    </div>
-    <div class="absolute bottom-0 left-4 mb-4 mr-4 z-10 cursor-pointer">
-        <SiteLogo class="logo-ita" />
-    </div>
+  <div>
+      <div class="relative">
+          <slot />
+          <LandingSlideshow class="cursor-pointer"/>
+      </div>
+      <div class="absolute bottom-0 left-4 mb-4 mr-4 z-10 cursor-pointer">
+          <SiteLogo class="logo-ita" />
+      </div>
+  </div>
 </template>
 <style>
 @import url('https://fonts.googleapis.com/css?family=Open+Sans');

@@ -2,7 +2,8 @@
 <template>
     <div>
         <!-- Sidebar -->
-        <nav class="
+        <nav
+class="
             md:min-h-screen 
             bg-white 
             text-2xl text-gray-800 
@@ -11,7 +12,8 @@
             flex flex-col flex-shrink-0 justify-between" 
             :class="{ 'hidden': !showNav }">
             <div>
-                <SiteLogo class="pt-8 text-gray-500 text-left text-2xl font-black mb-4 ml-4 pb-8"
+                <SiteLogo
+class="pt-8 text-gray-500 text-left text-2xl font-black mb-4 ml-4 pb-8"
                     style="font-family: Arial;" />
 
                 <ul @click="$emit('navItemClicked')">
@@ -28,9 +30,10 @@
             </footer>
         </nav>
         <div class="md:hidden w-full md:flex-1 px-4 py-8 md:py-4">
-            <button class="text-gray-400 hover:text-gray-900 focus:text-red focus:outline-none"
+            <button
+class="text-gray-400 hover:text-gray-900 focus:text-red focus:outline-none"
                 @click="$emit('navItemClicked')">
-                <i class="fa fa-bars" style="font-size: 2rem;"></i>
+                <i class="fa fa-bars" style="font-size: 2rem;" />
                 <div v-if="!showNav"  class="text-lg">Menu</div>
             </button>
         </div>
@@ -41,6 +44,7 @@ export default {
     props: {
         showNav: Boolean
     },
+    emits: ['navItemClicked'],
     data() {
         return {
             navItems: [

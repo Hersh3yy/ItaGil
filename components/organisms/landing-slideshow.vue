@@ -1,19 +1,23 @@
 <template>
   <div class="flex items-center justify-center h-screen relative">
-    <button aria-label="Previous slide" @click="previousSlide"
-      class="absolute top-1/2 transform -translate-y-1/2 left-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer z-10"><i
-        class="fa fa-chevron-left" style="font-size: 2rem;"></i></button>
-    <div v-for="(image, index) in shownSlides" :key="index"
+    <button
+aria-label="Previous slide" class="absolute top-1/2 transform -translate-y-1/2 left-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer z-10"
+      @click="previousSlide"><i
+        class="fa fa-chevron-left" style="font-size: 2rem;" /></button>
+    <div
+v-for="(image, index) in shownSlides" :key="index"
       class="absolute w-full h-full duration-700 transition-opacity ease-in-out"
       :class="{ 'opacity-0': index !== currentIndex }">
-      <NuxtImg preset="artwork" :src="image.attributes.Image.data.attributes.url" :alt="image.attributes.Image.data.attributes.alternativeText || `Artwork by Itamar Gilboa, slide ${index + 1}`"
+      <NuxtImg
+preset="artwork" :src="image.attributes.Image.data.attributes.url" :alt="image.attributes.Image.data.attributes.alternativeText || `Artwork by Itamar Gilboa, slide ${index + 1}`"
         sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw" :loading="index === 0 ? 'eager' : 'lazy'" :fetchpriority="index === 0 ? 'high' : 'auto'" class="object-cover w-full h-full"
         @click.prevent="$router.push('/news')" />
     </div>
 
-    <button aria-label="Next slide" @click="nextSlide"
-      class="absolute top-1/2 transform -translate-y-1/2 right-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer"><i
-        class="fa fa-chevron-right" style="font-size: 2rem;"></i></button>
+    <button
+aria-label="Next slide" class="absolute top-1/2 transform -translate-y-1/2 right-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer"
+      @click="nextSlide"><i
+        class="fa fa-chevron-right" style="font-size: 2rem;" /></button>
   </div>
 </template>
 <script setup>

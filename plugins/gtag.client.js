@@ -1,4 +1,4 @@
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
     const { gtagId } = useRuntimeConfig().public
 
     function gtag() {
@@ -7,7 +7,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     window.dataLayer = window.dataLayer || []
 
-    gtag("js", new DataTransfer())
+    gtag("js", new Date())
     gtag("config", gtagId)
 
     useHead({

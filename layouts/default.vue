@@ -1,6 +1,6 @@
 <template>
     <div class="flex flex-col md:flex-row md:min-h-screen font-carrois pb-4">
-        <Sidenav :showNav="showNav" @navItemClicked="hideNavOnMobile" class="md:fixed md:left-0 md:top-0 md:h-screen bg-gray-200"/>
+        <Sidenav :show-nav="showNav" class="md:fixed md:left-0 md:top-0 md:h-screen bg-gray-200" @nav-item-clicked="hideNavOnMobile"/>
         <div class="flex-grow px-4 pr-3 md:ml-80 mt-12 md:mt-[3.25rem]">
           <slot />
         </div>

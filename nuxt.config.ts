@@ -40,7 +40,7 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
 
   modules: [
-      '@nuxtjs/eslint-module',
+      '@nuxt/eslint',
       '@nuxt/image'
   ],
 

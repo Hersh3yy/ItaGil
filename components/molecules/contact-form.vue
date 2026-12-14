@@ -1,23 +1,24 @@
 <template>
     <section class="content-between flex flex-col">
-        <form @submit.prevent="submitContactForm" v-if="!mailSent">
-            <input type="text" v-model="contactFormName" class="form-input" placeholder="Name" required />
-            <input type="email" v-model="contactFormEmail" class="form-input" placeholder="Email address" required />
-            <input type="text" v-model="contactFormSubject" class="form-input" placeholder="Subject" required />
-            <textarea class="form-input" rows="5" placeholder="Message" v-model="contactFormMessage" required />
-            <button type="submit"
+        <form v-if="!mailSent" @submit.prevent="submitContactForm">
+            <input v-model="contactFormName" type="text" class="form-input" placeholder="Name" required >
+            <input v-model="contactFormEmail" type="email" class="form-input" placeholder="Email address" required >
+            <input v-model="contactFormSubject" type="text" class="form-input" placeholder="Subject" required >
+            <textarea v-model="contactFormMessage" class="form-input" rows="5" placeholder="Message" required />
+            <button
+                type="submit"
                 class="text-white bg-black font-medium rounded-sm text-sm px-5 py-2.5 text-center mr-2 mb-2 ">
                 Submit
             </button>
-            <button @click="$emit('contactFormModalToggle')" class="btn-primary mb-5">
+            <button type="button" class="btn-primary mb-5" @click="$emit('contactFormModalToggle')">
                 Close
             </button>
         </form>
-        <div class="flex flex-col items-center pb-12 px-3 mx-4" v-else>
+        <div v-else class="flex flex-col items-center pb-12 px-3 mx-4">
             <h2 class="pt-4 mb-8">Thank you for your mail!</h2>
             <h3>I will get back to you as soon as we can.</h3>
             <br>
-            <button @click="mailSent = false" class="btn-primary mb-5">
+            <button class="btn-primary mb-5" @click="mailSent = false">
                 Close
             </button>
         </div>
@@ -25,13 +26,15 @@
 </template>
 <script setup>
 import { ref } from 'vue'
+
+defineEmits(['contactFormModalToggle'])
 const contactFormName = ref("")
 const contactFormEmail = ref("")
 const contactFormMessage = ref("")
 const contactFormSubject = ref("")
 const mailSent = ref(false)
 async function submitContactForm() {
-    let mailMessage = {
+    const mailMessage = {
         site: "itamargilboa.com",
         message: contactFormMessage.value,
         contactPerson: contactFormName.value,
