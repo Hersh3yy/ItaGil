@@ -1,7 +1,7 @@
 // Structured data (schema.org JSON-LD) for search engines: who Itamar is, and
 // each project as an artwork by him.
 export const usePersonSchema = () => {
-  const { siteUrl } = useRuntimeConfig().public
+  const siteUrl = useSiteUrl()
   return {
     '@type': 'Person',
     '@id': `${siteUrl}/#person`,

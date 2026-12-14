@@ -52,9 +52,12 @@ export default defineNuxtConfig({
   ],
 
   // Artwork is served resized and as WebP: through Netlify Image CDN when built
-  // on Netlify, through the built-in IPX locally. Only Itamar's bucket is allowed.
+  // on Netlify, through the built-in IPX locally. Only these hosts are allowed.
   image: {
-      domains: ['bengijzel.ams3.digitaloceanspaces.com'],
+      // Strapi-era images (bengijzel.ams3...) and images uploaded through VAMS
+      // (ams3.digitaloceanspaces.com/bengijzel/...). Add VAMS-rust's storage
+      // host here when uploads move there.
+      domains: ['bengijzel.ams3.digitaloceanspaces.com', 'ams3.digitaloceanspaces.com'],
       presets: {
           artwork: { modifiers: { format: 'webp', quality: 80 } }
       }

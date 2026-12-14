@@ -9,7 +9,7 @@
     </div>
 </template>
 <script setup>
-const { data: biography } = await useCms('ig-biography')
+const { data: biography } = await useCms('ig-biography', { required: true })
 const biographyText = computed(() => parseText(biography.value?.data?.attributes?.Text, { linkClass: 'underline py-3' }))
 const biographyImage = computed(() => biography.value?.data?.attributes?.Image?.data?.attributes?.url || '')
 

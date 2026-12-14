@@ -53,6 +53,7 @@ export default {
                 `${this.title || 'Artwork'} by Itamar Gilboa, image ${index + 1} of ${this.imageLinks.length}`
         },
         expandImage(index) {
+            document.activeElement?.blur?.()
             this.expandedImage = this.imageLinks[index]
             this.currentIndex = index;
         },

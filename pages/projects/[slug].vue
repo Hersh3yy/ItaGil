@@ -21,7 +21,7 @@
 </template>
 <script setup>
 const route = useRoute()
-const { data: projects } = await useCms('ig-projects')
+const { data: projects } = await useCms('ig-projects', { required: true })
 
 const apiProject = computed(() =>
   (projects.value?.data || []).find(project => project.attributes.slug === route.params.slug) || null)
@@ -58,7 +58,7 @@ const projectVideo = computed(() => {
 })
 
 const person = usePersonSchema()
-const { siteUrl } = useRuntimeConfig().public
+const siteUrl = useSiteUrl()
 useJsonLd(() => ({
   '@type': 'VisualArtwork',
   name: projectTitle.value,
@@ -66,7 +66,6 @@ useJsonLd(() => ({
   description: plainText(withoutHeading(apiProject.value?.attributes?.Text), 500),
   image: projectImages.value.map(image => image.attributes.url),
   ...(projectYear(apiProject.value?.attributes?.Text) ? { dateCreated: projectYear(apiProject.value?.attributes?.Text) } : {}),
-  ...(apiProject.value?.attributes?.VideoLink ? { video: { '@type': 'VideoObject', name: projectTitle.value, embedUrl: projectVideo.value || undefined, contentUrl: apiProject.value.attributes.VideoLink } } : {}),
   creator: { '@type': 'Person', '@id': person['@id'], name: person.name, url: person.url }
 }))
 </script>

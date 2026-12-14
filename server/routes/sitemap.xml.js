@@ -4,8 +4,12 @@ const escapeXml = value => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export default defineEventHandler(async (event) => {
-  const { siteUrl } = useRuntimeConfig(event).public
-  const projects = await $fetch('/api/cms/ig-projects').then(r => r.data || []).catch(() => [])
+  const siteUrl = String(useRuntimeConfig(event).public.siteUrl || '').replace(/\/+$/, '')
+  // Without the projects the sitemap would shrink to five pages; a 503 makes
+  // search engines keep the last good one and try again later.
+  const projects = await $fetch('/api/cms/ig-projects').then(r => r.data || []).catch(() => {
+    throw createError({ statusCode: 503, statusMessage: 'Content temporarily unavailable' })
+  })
 
   const pages = [
     { path: '', priority: '1.0' },

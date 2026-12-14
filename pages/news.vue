@@ -23,13 +23,15 @@ preset="artwork" :src="image.attributes.url" loading="lazy" sizes="xs:100vw sm:1
     </div>
 </template>
 <script setup>
-const { data: news } = await useCms('news-articles')
+const { data: news } = await useCms('news-articles', { required: true })
 // Lowest Order first; articles without an Order after.
 const sortedApiNewsArticles = computed(() => sortByOrder(news.value?.data, 'asc'))
 
 usePageSeo({
   title: 'News',
-  description: () => `Exhibitions and news of Itamar Gilboa: ${sortedApiNewsArticles.value.slice(0, 3).map(a => a.attributes.Title?.trim()).join(', ')}.`,
+  description: () => sortedApiNewsArticles.value.length
+    ? `Exhibitions and news of Itamar Gilboa: ${sortedApiNewsArticles.value.slice(0, 3).map(a => a.attributes.Title?.trim()).join(', ')}.`
+    : '',
   image: () => sortedApiNewsArticles.value[0]?.attributes?.Images?.data?.[0]?.attributes?.url
 })
 </script>
