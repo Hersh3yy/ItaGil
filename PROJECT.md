@@ -77,7 +77,7 @@ Grounded in the audit (file:line). Highest-value first.
 
 ## Roadmap — near future
 
-- [x] SEO + SSR together: content fetched on the server (`useCms`), `usePageSeo` per page (title, description, canonical, OG/Twitter from the artwork) — done 14 Dec, branch `vams-cms` <!-- id:n1 -->
+- [x] SEO + SSR together: content fetched on the server (`useCms`), `usePageSeo` per page (title, description, canonical, OG/Twitter from the artwork) — done 14 Dec, branch `seo-improvements` <!-- id:n1 -->
 - [x] Images: `@nuxt/image` (Netlify Image CDN on Netlify, IPX locally) → WebP + `srcset` + lazy — done 14 Dec <!-- id:n2 -->
 - [x] Accessibility: real alt text on artwork (slideshow, biography, gallery, news), gallery thumbnails are buttons so the lightbox opens from the keyboard — done 14 Dec <!-- id:n3 -->
 - [ ] Fix the silent contact-form failure (surface errors to the user) <!-- id:n4 -->
@@ -121,4 +121,10 @@ Grounded in the audit (file:line). Highest-value first.
 - Packages, one commit each: minors; Nuxt 4.7 + @nuxt/image 2 (`.nvmrc` = 24, Nuxt 4.7 needs Node 22.22+ or 24.15+); ESLint 10 with @nuxt/eslint (flat config, lint clean; also: the contact form's Close button no longer submits, gtag sends `new Date()`, `lodash.partition` gone); Tailwind 4 as a Vite plugin (postcss, autoprefixer and the configs gone; checked side by side, same look).
 - Frontend: Font Awesome replaced by inline SVG, font loaded from the head, the desktop menu is in the server HTML (no pop-in), project videos scale on phones (the live site scrolls sideways there).
 - Lighthouse, mobile, Food Chain page: live 78 perf / 83 a11y / 8.0 MB / LCP 4.7 s; local production build 85 / 96 / 1.4 MB / LCP 3.5 s. Left: grey text contrast (a design choice), the Vimeo cookie.
+
+### 2026-12-14 — SEO work on its own branch, reviewed
+- Hiren: "make an seo improvement branch and make sure its changes are right"; no push. The 11 SEO and package commits moved to `seo-improvements`; `vams-cms` is back at `origin/vams-cms` (the plain VAMS switch, task 0).
+- Every page compared with the live site (18 pages): same project order, slides, images per project and videos; text differs only where the data differs.
+- The data differs more now: Itamar edited Strapi on 13 and 14 Dec (biography rewritten, news 13 to 15 items, 3 retitled). The VAMS re-import has to run right before the switch, and Strapi edits stop from then.
+- An independent review found real issues, fixed in one commit: a VAMS outage gave every project a 404 (now 503), VAMS uploads (`ams3.digitaloceanspaces.com/bengijzel`) were not allowed through the image service, trailing slashes in canonicals, empty descriptions, an invalid VideoObject, the active menu colour, lightbox focus. Checked with a production build against a working and a failing VAMS.
 
