@@ -77,15 +77,15 @@ Grounded in the audit (file:line). Highest-value first.
 
 ## Roadmap — near future
 
-- [ ] SEO + SSR together: move Strapi fetches to `useAsyncData`, add `useSeoMeta` per page (project pages get title/description/OG from the artwork) — the single highest-value change <!-- id:n1 -->
-- [ ] Images: add `@nuxt/image` with a Spaces/CDN provider → WebP + responsive `srcset` + resized thumbnails; `loading="lazy"` + dimensions on every `<img>` <!-- id:n2 -->
-- [ ] Accessibility: real alt text on artwork (slideshow, biography), fix the copy-paste social-icon alts, make the lightbox keyboard-openable <!-- id:n3 -->
+- [x] SEO + SSR together: content fetched on the server (`useCms`), `usePageSeo` per page (title, description, canonical, OG/Twitter from the artwork) — done 14 Dec, branch `vams-cms` <!-- id:n1 -->
+- [x] Images: `@nuxt/image` (Netlify Image CDN on Netlify, IPX locally) → WebP + `srcset` + lazy — done 14 Dec <!-- id:n2 -->
+- [x] Accessibility: real alt text on artwork (slideshow, biography, gallery, news), gallery thumbnails are buttons so the lightbox opens from the keyboard — done 14 Dec <!-- id:n3 -->
 - [ ] Fix the silent contact-form failure (surface errors to the user) <!-- id:n4 -->
 - [ ] Package-currency pass: minors done 2026-09-29; majors left = Nuxt 4, Tailwind 4, ESLint 9+ (flat config) <!-- id:n5 -->
 
 ## Roadmap — far future
 
-- [ ] Sitemap + robots + JSON-LD (`Person` / `VisualArtwork`) structured data <!-- id:f1 -->
+- [x] Sitemap + robots + JSON-LD (`Person` / `VisualArtwork`) structured data — done 14 Dec <!-- id:f1 -->
 - [ ] Contact form: honeypot + rate-limit (README's own MVP TODO) <!-- id:f2 -->
 - [x] Centralise the Strapi base URL in `runtimeConfig.public` instead of hardcoding in 5 files — done: `NUXT_PUBLIC_CMS_BASE_URL`, defaults to Strapi <!-- id:f3 -->
 - [ ] Replace the render-blocking Font Awesome CDN with the 2 needed inline SVGs; consolidate the font imports <!-- id:f4 -->
@@ -109,3 +109,10 @@ Grounded in the audit (file:line). Highest-value first.
 - Site: new `server/api/cms/[type].get.js` reshapes VAMS entries into the Strapi shape; the five `$fetch` calls now hit it. `cmsBaseUrl` moved from public to private runtime config, plus a new private `cmsApiKey`. Verified end-to-end in the browser against a local VAMS: landing slideshow, projects list and order, project detail, news order, biography all render.
 - Hiren got approval to use VAMS. Ran the seeder and the import on the production VAMS database (37 entries; a re-run updated all 37 in place) and checked `app.use-vams.me` serves all four types with Itamar's key. Still to do: set `NUXT_CMS_API_KEY` on Netlify and deploy the site (the GitLab repo is read-only for Hiren).
 - Local commits, not pushed: an atomic-design pass (`components/atoms|molecules|organisms`, `pathPrefix: false` so names stay; new `NavLink` and `SiteLogo` atoms; social icons from a list, which fixed the copy-pasted alts) and a package update within majors (Nuxt 3.21.11, Tailwind 3.4.19, ESLint 8.57.1, Resend 6.30). Skipped folding the two `parseText` copies and the two sort helpers together: they differ in small ways, and one shared version would need option flags.
+
+### 2026-12-14 — SEO pass (branch `vams-cms`, ClickUp 123kjkdtqg4)
+- Live check: one title and description on every page, no share cards, empty HTML (content loaded in `mounted()`), no robots or sitemap, full-size images.
+- Four local commits: content fetched on the server through `composables/useCms.js` (an unknown project slug is now a 404); `usePageSeo` per page; `server/routes/robots.txt.js` and `sitemap.xml.js` (fixed pages + every project with its images), JSON-LD `Person` and `VisualArtwork`; `@nuxt/image` with WebP, `srcset`, lazy loading and alt texts. New public env `NUXT_PUBLIC_SITE_URL` (default `https://itamargilboa.com`).
+- Checked in a browser against production VAMS: every page renders and hydrates without errors; the Food Chain page HTML now holds its text, title, description and 5 OG tags; its 20 images go from 6.9 MB of originals to about 0.9 MB of 640 px WebP, loaded lazily. A Netlify build (`NETLIFY=true`) writes the Image CDN allowlist for the bucket.
+- Not pushed. Left: Search Console (needs Itamar), and the slugs `ig-project-1` to `-9` (renaming needs redirects).
+
