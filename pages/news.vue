@@ -12,7 +12,8 @@
                 </div>
             </div>
             <div v-for="(image, j) in article.attributes.Images.data" :key="j">
-                <img :src="image.attributes.url" class="pt-2" />
+                <NuxtImg preset="artwork" :src="image.attributes.url" loading="lazy" sizes="xs:100vw sm:100vw md:820px" class="pt-2"
+                    :alt="image.attributes.alternativeText || `${article.attributes.Title?.trim()}, image ${j + 1}`" />
             </div>
             <br />
             <hr />

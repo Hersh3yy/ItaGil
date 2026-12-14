@@ -6,7 +6,7 @@
                 <iframe v-if="projectVideo" class="mb-8" :src="projectVideo" width="500" height="281" allowfullscreen="allowfullscreen" />
                 <div class="break-words whitespace-pre-wrap max-w-lg mb-8" v-html="projectText" />
             </div>
-            <image-gallery class="lg:w-1/2 pt-16 md:pt-0" :image-links="projectImages" />
+            <image-gallery class="lg:w-1/2 pt-16 md:pt-0" :image-links="projectImages" :title="projectTitle" />
         </div>
     </div>
 </template>
@@ -32,19 +32,6 @@ usePageSeo({
   type: 'article'
 })
 
-const person = usePersonSchema()
-const { siteUrl } = useRuntimeConfig().public
-useJsonLd(() => ({
-  '@type': 'VisualArtwork',
-  name: projectTitle.value,
-  url: `${siteUrl}/projects/${route.params.slug}`,
-  description: plainText(withoutHeading(apiProject.value?.attributes?.Text), 500),
-  image: projectImages.value.map(image => image.attributes.url),
-  ...(projectYear(apiProject.value?.attributes?.Text) ? { dateCreated: projectYear(apiProject.value?.attributes?.Text) } : {}),
-  ...(apiProject.value?.attributes?.VideoLink ? { video: { '@type': 'VideoObject', name: projectTitle.value, embedUrl: projectVideo.value || undefined, contentUrl: apiProject.value.attributes.VideoLink } } : {}),
-  creator: { '@type': 'Person', '@id': person['@id'], name: person.name, url: person.url }
-}))
-
 // YouTube or Vimeo link to its embeddable player address; anything else is not shown.
 const projectVideo = computed(() => {
   const videoLink = apiProject.value?.attributes?.VideoLink || ''
@@ -60,4 +47,17 @@ const projectVideo = computed(() => {
   }
   return false
 })
+
+const person = usePersonSchema()
+const { siteUrl } = useRuntimeConfig().public
+useJsonLd(() => ({
+  '@type': 'VisualArtwork',
+  name: projectTitle.value,
+  url: `${siteUrl}/projects/${route.params.slug}`,
+  description: plainText(withoutHeading(apiProject.value?.attributes?.Text), 500),
+  image: projectImages.value.map(image => image.attributes.url),
+  ...(projectYear(apiProject.value?.attributes?.Text) ? { dateCreated: projectYear(apiProject.value?.attributes?.Text) } : {}),
+  ...(apiProject.value?.attributes?.VideoLink ? { video: { '@type': 'VideoObject', name: projectTitle.value, embedUrl: projectVideo.value || undefined, contentUrl: apiProject.value.attributes.VideoLink } } : {}),
+  creator: { '@type': 'Person', '@id': person['@id'], name: person.name, url: person.url }
+}))
 </script>

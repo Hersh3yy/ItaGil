@@ -2,7 +2,7 @@
     <div class="flex flex-col lg:flex-row justify-center items-center lg:items-start">
         <h1 class="sr-only">Biography of Itamar Gilboa</h1>
         <div class="pb-[5%] overflow-hidden max-w-xs lg:mr-10 grow">
-            <img v-if="biographyImage" :src="biographyImage" alt="Itamar Gilboa" />
+            <NuxtImg preset="artwork" v-if="biographyImage" :src="biographyImage" alt="Portrait of Itamar Gilboa" sizes="320px" />
         </div>
         <div class="text-left break-words whitespace-pre-wrap lg:w-3/4 lg:max-w-2xl lg:pr-7" v-html="biographyText" />
     </div>

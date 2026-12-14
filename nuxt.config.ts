@@ -40,8 +40,18 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
 
   modules: [
-      '@nuxtjs/eslint-module'
+      '@nuxtjs/eslint-module',
+      '@nuxt/image'
   ],
+
+  // Artwork is served resized and as WebP: through Netlify Image CDN when built
+  // on Netlify, through the built-in IPX locally. Only Itamar's bucket is allowed.
+  image: {
+      domains: ['bengijzel.ams3.digitaloceanspaces.com'],
+      presets: {
+          artwork: { modifiers: { format: 'webp', quality: 80 } }
+      }
+  },
 
   runtimeConfig: {
       // Private keys (only available on server-side)
