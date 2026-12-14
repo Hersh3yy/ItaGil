@@ -12,4 +12,10 @@ usePageSeo({
   description: () => plainText(biography.value?.data?.attributes?.Text) ||
     'Itamar Gilboa is an artist in Amsterdam whose installations move between art, technology, science and environmental research.'
 })
+
+const person = usePersonSchema()
+useJsonLd(() => ({
+  ...person,
+  description: plainText(biography.value?.data?.attributes?.Text, 500)
+}))
 </script>

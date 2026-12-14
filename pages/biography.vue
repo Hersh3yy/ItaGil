@@ -18,4 +18,11 @@ usePageSeo({
   image: biographyImage,
   type: 'profile'
 })
+
+const person = usePersonSchema()
+useJsonLd(() => ({
+  ...person,
+  image: biographyImage.value || undefined,
+  description: plainText(biography.value?.data?.attributes?.Text, 500)
+}))
 </script>
