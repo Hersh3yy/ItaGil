@@ -5,4 +5,11 @@
 definePageMeta({
   layout: "slideshow",
 });
+
+const { data: biography } = await useCms('ig-biography')
+usePageSeo({
+  title: '',
+  description: () => plainText(biography.value?.data?.attributes?.Text) ||
+    'Itamar Gilboa is an artist in Amsterdam whose installations move between art, technology, science and environmental research.'
+})
 </script>

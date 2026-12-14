@@ -10,4 +10,10 @@
 const { data: projects } = await useCms('ig-projects')
 // Highest Order first; projects without an Order after.
 const sortedApiProjects = computed(() => sortByOrder(projects.value?.data, 'desc'))
+
+usePageSeo({
+  title: 'Projects',
+  description: () => `Installations, paintings and research projects by Itamar Gilboa: ${sortedApiProjects.value.slice(0, 5).map(p => p.attributes.Title?.trim()).join(', ')} and more.`,
+  image: () => sortedApiProjects.value[0]?.attributes?.Images?.data?.[0]?.attributes?.url
+})
 </script>

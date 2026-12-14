@@ -25,6 +25,13 @@ const projectTitle = computed(() => apiProject.value?.attributes?.Title?.trim() 
 const projectText = computed(() => parseText(apiProject.value?.attributes?.Text, { headingClass: 'text-bold' }))
 const projectImages = computed(() => apiProject.value?.attributes?.Images?.data || [])
 
+usePageSeo({
+  title: projectTitle,
+  description: () => plainText(withoutHeading(apiProject.value?.attributes?.Text)),
+  image: () => projectImages.value[0]?.attributes?.url,
+  type: 'article'
+})
+
 // YouTube or Vimeo link to its embeddable player address; anything else is not shown.
 const projectVideo = computed(() => {
   const videoLink = apiProject.value?.attributes?.VideoLink || ''

@@ -6,3 +6,9 @@
         <contact-form class="max-w-lg pt-4"/>
     </div>
 </template>
+<script setup>
+usePageSeo({
+  title: 'Contact',
+  description: 'Contact Itamar Gilboa about his work and exhibitions.'
+})
+</script>

@@ -33,3 +33,10 @@ export const sortByOrder = (items = [], direction = 'asc') => {
   })
   return [...ordered, ...rest]
 }
+
+// A project text opens with a bold heading like **FOOD CHAIN PROJECT (2013-PRESENT)**.
+// Without it, the rest makes a better meta description.
+export const withoutHeading = (text = '') => (text || '').replace(/^\s*\*\*[^*]+\*\*\s*/, '')
+
+// The first year in that heading, e.g. "2013" from "(2013-PRESENT)".
+export const projectYear = (text = '') => (text || '').match(/^\s*\*\*[^*]*?\((\d{4})/)?.[1] || null

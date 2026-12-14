@@ -11,4 +11,11 @@
 const { data: biography } = await useCms('ig-biography')
 const biographyText = computed(() => parseText(biography.value?.data?.attributes?.Text, { linkClass: 'underline py-3' }))
 const biographyImage = computed(() => biography.value?.data?.attributes?.Image?.data?.attributes?.url || '')
+
+usePageSeo({
+  title: 'Biography',
+  description: () => plainText(biography.value?.data?.attributes?.Text),
+  image: biographyImage,
+  type: 'profile'
+})
 </script>

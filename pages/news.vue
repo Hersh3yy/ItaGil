@@ -23,4 +23,10 @@
 const { data: news } = await useCms('news-articles')
 // Lowest Order first; articles without an Order after.
 const sortedApiNewsArticles = computed(() => sortByOrder(news.value?.data, 'asc'))
+
+usePageSeo({
+  title: 'News',
+  description: () => `Exhibitions and news of Itamar Gilboa: ${sortedApiNewsArticles.value.slice(0, 3).map(a => a.attributes.Title?.trim()).join(', ')}.`,
+  image: () => sortedApiNewsArticles.value[0]?.attributes?.Images?.data?.[0]?.attributes?.url
+})
 </script>

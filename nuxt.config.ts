@@ -11,7 +11,7 @@ export default defineNuxtConfig({
 
   app: {
       head: {
-          title: 'Itamar Gilboa - Artist',
+          title: 'Itamar Gilboa, artist in Amsterdam',
           link: [{ rel: 'icon', type: 'image/png', href: '/IG.png' }],
           htmlAttrs: {
               lang: 'en'
@@ -19,7 +19,7 @@ export default defineNuxtConfig({
           meta: [
               {
                   name: 'description',
-                  content: 'Web page for Itamar Gilboa - Artist'
+                  content: 'Itamar Gilboa is an artist in Amsterdam whose installations move between art, technology, science and environmental research.'
               },
               {
                   name: 'keywords',
@@ -53,6 +53,8 @@ export default defineNuxtConfig({
       cmsApiKey: process.env.NUXT_CMS_API_KEY,
       // Public keys (exposed to client-side)
       public: {
+          // Canonical links, Open Graph addresses and the sitemap use this.
+          siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://itamargilboa.com',
           gtagId: 'G-EDC8N050NM'
       }
   },
