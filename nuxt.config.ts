@@ -12,7 +12,14 @@ export default defineNuxtConfig({
   app: {
       head: {
           title: 'Itamar Gilboa, artist in Amsterdam',
-          link: [{ rel: 'icon', type: 'image/png', href: '/IG.png' }],
+          link: [
+              { rel: 'icon', type: 'image/png', href: '/IG.png' },
+              // The site font, loaded from the head (not a CSS @import chain) and
+              // swapped in when ready, so text shows straight away.
+              { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+              { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+              { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Carrois+Gothic&display=swap' }
+          ],
           htmlAttrs: {
               lang: 'en'
           },

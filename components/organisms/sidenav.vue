@@ -1,16 +1,11 @@
 
 <template>
     <div>
-        <!-- Sidebar -->
+        <!-- Always shown from md up, also before JavaScript runs; on phones the Menu button toggles it. -->
         <nav
-class="
-            md:min-h-screen 
-            bg-white 
-            text-2xl text-gray-800 
-            w-full md:w-64
-            py-8 md:py-4 pl-14
-            flex flex-col shrink-0 justify-between" 
-            :class="{ 'hidden': !showNav }">
+            class="md:min-h-screen bg-white text-2xl text-gray-800 w-full md:w-64 py-8 md:py-4 pl-14 flex-col shrink-0 justify-between"
+            :class="showNav ? 'flex' : 'hidden md:flex'"
+        >
             <div>
                 <SiteLogo
 class="pt-8 text-gray-500 text-left text-2xl font-black mb-4 ml-4 pb-8"
@@ -31,9 +26,12 @@ class="pt-8 text-gray-500 text-left text-2xl font-black mb-4 ml-4 pb-8"
         </nav>
         <div class="md:hidden w-full md:flex-1 px-4 py-8 md:py-4">
             <button
-class="text-gray-400 hover:text-gray-900 focus:text-red focus:outline-hidden"
-                @click="$emit('navItemClicked')">
-                <i class="fa fa-bars" style="font-size: 2rem;" />
+                type="button"
+                aria-label="Menu"
+                class="text-gray-400 hover:text-gray-900 focus:outline-hidden"
+                @click="$emit('navItemClicked')"
+            >
+                <UiIcon name="bars" />
                 <div v-if="!showNav"  class="text-lg">Menu</div>
             </button>
         </div>
@@ -57,6 +55,3 @@ export default {
     }
 }
 </script>
-<style>
-@import url("//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css");
-</style>

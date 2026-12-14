@@ -37,8 +37,6 @@ export default {
 }
 </script>
 <style>
-@import url('https://fonts.googleapis.com/css?family=Carrois+Gothic');
-
 .font-carrois {
   font-family: 'Carrois Gothic', Arial;
   color: #333
