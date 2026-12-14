@@ -12,10 +12,10 @@
   "devDependencies": {
     "@nuxtjs/eslint-module": "^4.1.0",
     "eslint": "^8.57.1",
-    "nuxt": "^3.21.11"
+    "nuxt": "^4.7.1"
   },
   "dependencies": {
-    "@nuxt/image": "1.11.2",
+    "@nuxt/image": "^2.2.1",
     "autoprefixer": "^10.7.1",
     "eslint-plugin-nuxt": "^4.0.0",
     "lodash.partition": "4.x.x",
