@@ -1,5 +1,5 @@
 <template>
-  <h1>Hello</h1>
+  <h1 class="sr-only">Itamar Gilboa, artist in Amsterdam</h1>
 </template>
 <script lang="ts" setup>
 definePageMeta({

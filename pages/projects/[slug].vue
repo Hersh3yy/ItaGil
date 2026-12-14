@@ -1,71 +1,43 @@
 <template>
     <div v-if="apiProject" class="max-w-screen-2xl">
-        <div class="text-bold text-center text-2xl pl-4 pb-4">{{ projectTitle }}</div>
+        <h1 class="text-bold text-center text-2xl pl-4 pb-4">{{ projectTitle }}</h1>
         <div class="flex flex-col lg:flex-row-reverse">
             <div class="lg:w-1/2 min-w-fit lg:ml-5">
-                <iframe v-if="projectVideo" class="mb-8" :src="youtubeVideo || vimeoVideo || projectVideo" width="500" height="281" allowfullscreen="allowfullscreen" />
+                <iframe v-if="projectVideo" class="mb-8" :src="projectVideo" width="500" height="281" allowfullscreen="allowfullscreen" />
                 <div class="break-words whitespace-pre-wrap max-w-lg mb-8" v-html="projectText" />
             </div>
             <image-gallery class="lg:w-1/2 pt-16 md:pt-0" :image-links="projectImages" />
         </div>
     </div>
 </template>
-<script>
-export default {
-    data() {
-        return {
-            apiProject: {}
-        }
-    },
-    computed: {
-        projectText() {
-            return this.apiProject?.attributes?.Text ? this.parseText(this.apiProject.attributes.Text) : ""
-        },
-        projectImages() {
-            return this.apiProject?.attributes?.Images?.data || []
-        },
-        projectTitle() {
-            return this.apiProject?.attributes?.Title || ""
-        },
-        projectVideo() {
-            let videoLink = this.apiProject?.attributes?.VideoLink || ""
-            // if Youtube video provided
-            if (videoLink.includes('youtube.com') || videoLink.includes('youtu.be')) {
-                const videoId = videoLink.match(/(?:youtube\.com\/watch\?v=|youtu.be\/)([^&\s]+)/);
-                if (videoId) {
-                    return `https://www.youtube.com/embed/${videoId[1]}`
-                }
-            }
+<script setup>
+const route = useRoute()
+const { data: projects } = await useCms('ig-projects')
 
-            // if Vimeo link provided
-            const vimeoRegex = /https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/;
-            const match = videoLink.match(vimeoRegex);
-            if (match) {
-                const videoId = match[1];
-                return `https://player.vimeo.com/video/${videoId}`;
-            }
+const apiProject = computed(() =>
+  (projects.value?.data || []).find(project => project.attributes.slug === route.params.slug) || null)
 
-            return false
-        },
-    },
-    mounted() {
-        $fetch('/api/cms/ig-projects').then((response) => {
-            this.apiProject = response.data.find(project => project.attributes.slug === this.$route.params.slug)
-        })
-    },
-    methods: {
-        parseText(tekst) {
-            let parsed = tekst
-            parsed = parsed.replace(/\[([^[]+)\]\(([^()]+)\)/g, '<a href="$2" class="underline">$1</a>');;
-
-            // Replace ### with <h3> tag
-            parsed = parsed.replace(/###\s(.+)$/gm, '<h3 class="text-bold">$1</h3>')
-
-            // Replace **text** with <strong> tag
-            parsed = parsed.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-
-            return parsed
-        }
-    }
+if (!apiProject.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
+
+const projectTitle = computed(() => apiProject.value?.attributes?.Title?.trim() || '')
+const projectText = computed(() => parseText(apiProject.value?.attributes?.Text, { headingClass: 'text-bold' }))
+const projectImages = computed(() => apiProject.value?.attributes?.Images?.data || [])
+
+// YouTube or Vimeo link to its embeddable player address; anything else is not shown.
+const projectVideo = computed(() => {
+  const videoLink = apiProject.value?.attributes?.VideoLink || ''
+  if (videoLink.includes('youtube.com') || videoLink.includes('youtu.be')) {
+    const videoId = videoLink.match(/(?:youtube\.com\/watch\?v=|youtu.be\/)([^&\s]+)/)
+    if (videoId) {
+      return `https://www.youtube.com/embed/${videoId[1]}`
+    }
+  }
+  const match = videoLink.match(/https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/)
+  if (match) {
+    return `https://player.vimeo.com/video/${match[1]}`
+  }
+  return false
+})
 </script>

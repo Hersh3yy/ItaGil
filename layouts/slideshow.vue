@@ -1,5 +1,6 @@
 <template>
     <div class="relative">
+        <slot />
         <LandingSlideshow class="cursor-pointer"/>
     </div>
     <div class="absolute bottom-0 left-4 mb-4 mr-4 z-10 cursor-pointer">

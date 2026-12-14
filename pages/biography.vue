@@ -1,38 +1,14 @@
 <template>
     <div class="flex flex-col lg:flex-row justify-center items-center lg:items-start">
+        <h1 class="sr-only">Biography of Itamar Gilboa</h1>
         <div class="pb-[5%] overflow-hidden max-w-xs lg:mr-10 grow">
-            <img :src="biographyImage" />
+            <img v-if="biographyImage" :src="biographyImage" alt="Itamar Gilboa" />
         </div>
         <div class="text-left break-words whitespace-pre-wrap lg:w-3/4 lg:max-w-2xl lg:pr-7" v-html="biographyText" />
     </div>
 </template>
-<script>
-export default {
-    data() {
-        return {
-            biographyText: "",
-            biographyImage: ""
-        }
-    },
-    mounted() {
-        $fetch('/api/cms/ig-biography').then((response) => {
-            this.biographyText = this.parseText(response.data.attributes.Text)
-            this.biographyImage = response.data.attributes.Image.data.attributes.url
-        })
-    },
-    methods: {
-        parseText(tekst) {
-            let parsed = tekst
-            parsed = parsed.replace(/\[([^[]+)\]\(([^()]+)\)/g, '<a href="$2" class="underline py-3">$1</a>');;
-
-            // Replace ### with <h3> tag
-            parsed = parsed.replace(/###\s(.+)$/gm, '<h3>$1</h3>')
-
-            // Replace **text** with <strong> tag
-            parsed = parsed.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-
-            return parsed
-        }
-    }
-}
+<script setup>
+const { data: biography } = await useCms('ig-biography')
+const biographyText = computed(() => parseText(biography.value?.data?.attributes?.Text, { linkClass: 'underline py-3' }))
+const biographyImage = computed(() => biography.value?.data?.attributes?.Image?.data?.attributes?.url || '')
 </script>

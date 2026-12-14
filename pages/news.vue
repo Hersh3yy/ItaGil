@@ -1,5 +1,6 @@
 <template>
     <div>
+        <h1 class="sr-only">News</h1>
         <div v-for="(article, i) in sortedApiNewsArticles" :key="i" class="max-w-[820px] pb-10">
             <div>
                 <a v-if="article.attributes.URL" :href="article.attributes.URL" target="_blank"
@@ -10,7 +11,7 @@
                     {{ article.attributes.Title }}
                 </div>
             </div>
-            <div v-for="(image, i) in article.attributes.Images.data">`
+            <div v-for="(image, j) in article.attributes.Images.data" :key="j">
                 <img :src="image.attributes.url" class="pt-2" />
             </div>
             <br />
@@ -18,41 +19,8 @@
         </div>
     </div>
 </template>
-<script>
-import partition from 'lodash/partition'
-export default {
-    data() {
-        return {
-            apiNewsArticles: []
-        }
-    },
-    computed: {
-        sortedApiNewsArticles() {
-            if (!this.apiNewsArticles || !Array.isArray(this.apiNewsArticles) || this.apiNewsArticles.length === 0) {
-                return [];
-            }
-
-            const [bob, alice] = partition(this.apiNewsArticles, (o) => {
-                if (!o.attributes) {
-                    return true;
-                }
-                return !o.attributes.Order || o.attributes.Order === "";
-            });
-
-            alice.sort((a, b) => {
-                // Convert to integers for sorting, in case they are not
-                const orderA = parseInt(a.attributes.Order, 10);
-                const orderB = parseInt(b.attributes.Order, 10);
-                return orderA - orderB;  // For descending order
-            });
-
-            return [...alice, ...bob];
-        }
-    },
-    mounted() {
-        $fetch('/api/cms/news-articles').then((response) => {
-            this.apiNewsArticles = response.data
-        })
-    }
-}
+<script setup>
+const { data: news } = await useCms('news-articles')
+// Lowest Order first; articles without an Order after.
+const sortedApiNewsArticles = computed(() => sortByOrder(news.value?.data, 'asc'))
 </script>
