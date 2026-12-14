@@ -1,5 +1,5 @@
 <template>
-    <div class="grid w-full lg:w-1/2 grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-1 2xl:gap-6 3xl:gap-8 auto-rows-min">
+    <div class="grid w-full lg:w-1/2 grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-1 2xl:gap-6 auto-rows-min">
         <button v-for="(image, index) in imageLinks" :key="index" type="button" :aria-label="`Open ${altFor(image, index)}`" class="relative cursor-pointer aspect-square" @click="expandImage(index)">
             <NuxtImg
 preset="artwork" :src="image.attributes.url" :alt="altFor(image, index)" loading="lazy"
@@ -9,7 +9,7 @@ preset="artwork" :src="image.attributes.url" :alt="altFor(image, index)" loading
     </div>
 
     <div
-v-if="expandedImage" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center"
+v-if="expandedImage" class="fixed inset-0 bg-black/90 flex items-center justify-center"
         @click="collapseImage" @keydown.left="previousImage" @keydown.right="nextImage">
         <div>
             <NuxtImg

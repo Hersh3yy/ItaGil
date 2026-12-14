@@ -1,11 +1,11 @@
 <template>
-    <div v-if="apiProject" class="max-w-screen-2xl">
+    <div v-if="apiProject" class="max-w-(--breakpoint-2xl)">
         <h1 class="text-bold text-center text-2xl pl-4 pb-4">{{ projectTitle }}</h1>
         <div class="flex flex-col lg:flex-row-reverse">
             <div class="lg:w-1/2 min-w-fit lg:ml-5">
                 <iframe v-if="projectVideo" class="mb-8" :src="projectVideo" width="500" height="281" allowfullscreen="allowfullscreen" />
                 <!-- eslint-disable-next-line vue/no-v-html -- Itamar's own CMS text, light markdown turned into tags -->
-                <div class="break-words whitespace-pre-wrap max-w-lg mb-8" v-html="projectText" />
+                <div class="wrap-break-word whitespace-pre-wrap max-w-lg mb-8" v-html="projectText" />
             </div>
             <image-gallery class="lg:w-1/2 pt-16 md:pt-0" :image-links="projectImages" :title="projectTitle" />
         </div>

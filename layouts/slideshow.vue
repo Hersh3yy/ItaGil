@@ -10,11 +10,7 @@
   </div>
 </template>
 <style>
-@import url('https://fonts.googleapis.com/css?family=Open+Sans');
-
-.font-open-sans {
-  font-family: 'Open Sans', sans-serif;
-}
+@reference "~/assets/main.css";
 
 .logo-ita {
     text-shadow: 2px 2px 9px #444;

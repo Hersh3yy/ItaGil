@@ -1,12 +1,12 @@
+import tailwindcss from '@tailwindcss/vite'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   css: ['~/assets/main.css'],
 
-  postcss: {
-      plugins: {
-          tailwindcss: {},
-          autoprefixer: {},
-      },
+  // Tailwind 4 runs as a Vite plugin (no PostCSS config needed).
+  vite: {
+      plugins: [tailwindcss()],
   },
 
   app: {

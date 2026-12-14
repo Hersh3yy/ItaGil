@@ -19,6 +19,8 @@ const links = [
 ]
 </script>
 <style>
+@reference "~/assets/main.css";
+
 .social-icon-image {
     @apply w-8 mx-1
 }

@@ -7,7 +7,7 @@
             <textarea v-model="contactFormMessage" class="form-input" rows="5" placeholder="Message" required />
             <button
                 type="submit"
-                class="text-white bg-black font-medium rounded-sm text-sm px-5 py-2.5 text-center mr-2 mb-2 ">
+                class="text-white bg-black font-medium rounded-xs text-sm px-5 py-2.5 text-center mr-2 mb-2 ">
                 Submit
             </button>
             <button type="button" class="btn-primary mb-5" @click="$emit('contactFormModalToggle')">
@@ -59,7 +59,9 @@ async function submitContactForm() {
 }
 </script>
 <style>
+@reference "~/assets/main.css";
+
 .form-input {
-    @apply block w-full px-3 py-1.5 text-base mb-6 transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-black focus:outline-none font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded
+    @apply block w-full px-3 py-1.5 text-base mb-6 transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-black focus:outline-hidden font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded
 }
 </style>

@@ -13,6 +13,8 @@ const route = useRoute()
 const active = computed(() => props.matchPrefix ? route.path.startsWith(props.to) : route.path === props.to)
 </script>
 <style>
+@reference "~/assets/main.css";
+
 .sidenav-item {
 @apply text-gray-500 hover:text-gray-700 block py-2 px-4 font-bold pb-4
 }

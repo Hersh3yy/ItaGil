@@ -5,7 +5,7 @@
             <NuxtImg v-if="biographyImage" preset="artwork" :src="biographyImage" alt="Portrait of Itamar Gilboa" sizes="320px" />
         </div>
         <!-- eslint-disable-next-line vue/no-v-html -- Itamar's own CMS text, light markdown turned into tags -->
-        <div class="text-left break-words whitespace-pre-wrap lg:w-3/4 lg:max-w-2xl lg:pr-7" v-html="biographyText" />
+        <div class="text-left wrap-break-word whitespace-pre-wrap lg:w-3/4 lg:max-w-2xl lg:pr-7" v-html="biographyText" />
     </div>
 </template>
 <script setup>

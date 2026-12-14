@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center justify-center h-screen relative">
     <button
-aria-label="Previous slide" class="absolute top-1/2 transform -translate-y-1/2 left-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer z-10"
+aria-label="Previous slide" class="absolute top-1/2 transform -translate-y-1/2 left-4 bg-white/50 p-2 border-none cursor-pointer z-10"
       @click="previousSlide"><i
         class="fa fa-chevron-left" style="font-size: 2rem;" /></button>
     <div
@@ -15,7 +15,7 @@ preset="artwork" :src="image.attributes.Image.data.attributes.url" :alt="image.a
     </div>
 
     <button
-aria-label="Next slide" class="absolute top-1/2 transform -translate-y-1/2 right-4 bg-white bg-opacity-50 p-2 border-none cursor-pointer"
+aria-label="Next slide" class="absolute top-1/2 transform -translate-y-1/2 right-4 bg-white/50 p-2 border-none cursor-pointer"
       @click="nextSlide"><i
         class="fa fa-chevron-right" style="font-size: 2rem;" /></button>
   </div>

@@ -9,7 +9,7 @@ class="
             text-2xl text-gray-800 
             w-full md:w-64
             py-8 md:py-4 pl-14
-            flex flex-col flex-shrink-0 justify-between" 
+            flex flex-col shrink-0 justify-between" 
             :class="{ 'hidden': !showNav }">
             <div>
                 <SiteLogo
@@ -31,7 +31,7 @@ class="pt-8 text-gray-500 text-left text-2xl font-black mb-4 ml-4 pb-8"
         </nav>
         <div class="md:hidden w-full md:flex-1 px-4 py-8 md:py-4">
             <button
-class="text-gray-400 hover:text-gray-900 focus:text-red focus:outline-none"
+class="text-gray-400 hover:text-gray-900 focus:text-red focus:outline-hidden"
                 @click="$emit('navItemClicked')">
                 <i class="fa fa-bars" style="font-size: 2rem;" />
                 <div v-if="!showNav"  class="text-lg">Menu</div>
