@@ -1,6 +1,8 @@
 // Reads Itamar's content from VAMS and returns it in the Strapi shape the pages
 // were written against ({ data: { id, attributes } }), so the templates stay as
 // they are. Runs on the server so the VAMS API key never reaches the browser.
+// Entries stay in the order of the list in VAMS, the one Itamar drags: the pages
+// show them as they come, first on top.
 // Cached briefly: one VAMS call per type per minute, whatever the traffic.
 
 const TYPES = ['ig-biography', 'news-articles', 'ig-projects', 'ig-landing-page-slideshow-images']
@@ -25,7 +27,6 @@ const toStrapi = {
   'news-articles': entry => ({
     Title: entry.title,
     URL: entry.content.url || null,
-    Order: entry.order,
     Images: { data: toMedia(entry.content.images) }
   }),
   'ig-projects': entry => ({
@@ -33,11 +34,9 @@ const toStrapi = {
     slug: entry.content.slug,
     Text: entry.content.text,
     VideoLink: entry.content.video_link || null,
-    Order: entry.order,
     Images: { data: toMedia(entry.content.images) }
   }),
   'ig-landing-page-slideshow-images': entry => ({
-    Order: entry.order,
     Image: { data: toMedia(entry.content.image)[0] || null }
   })
 }

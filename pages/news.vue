@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1 class="sr-only">News</h1>
-        <div v-for="(article, i) in sortedApiNewsArticles" :key="i" class="max-w-[820px] pb-10">
+        <div v-for="(article, i) in articles" :key="i" class="max-w-[820px] pb-10">
             <div>
                 <a
 v-if="article.attributes.URL" :href="article.attributes.URL" target="_blank"
@@ -24,14 +24,14 @@ preset="artwork" :src="image.attributes.url" loading="lazy" sizes="xs:100vw sm:1
 </template>
 <script setup>
 const { data: news } = await useCms('news-articles', { required: true })
-// Lowest Order first; articles without an Order after.
-const sortedApiNewsArticles = computed(() => sortByOrder(news.value?.data, 'asc'))
+// Shown in the order of the list in VAMS.
+const articles = computed(() => news.value?.data || [])
 
 usePageSeo({
   title: 'News',
-  description: () => sortedApiNewsArticles.value.length
-    ? `Exhibitions and news of Itamar Gilboa: ${sortedApiNewsArticles.value.slice(0, 3).map(a => a.attributes.Title?.trim()).join(', ')}.`
+  description: () => articles.value.length
+    ? `Exhibitions and news of Itamar Gilboa: ${articles.value.slice(0, 3).map(a => a.attributes.Title?.trim()).join(', ')}.`
     : '',
-  image: () => sortedApiNewsArticles.value[0]?.attributes?.Images?.data?.[0]?.attributes?.url
+  image: () => articles.value[0]?.attributes?.Images?.data?.[0]?.attributes?.url
 })
 </script>

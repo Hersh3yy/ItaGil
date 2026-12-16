@@ -1,5 +1,5 @@
-// Small helpers shared by the pages: the light markdown the content uses,
-// plain text for meta descriptions, and the two sort orders the site uses.
+// Small helpers shared by the pages: the light markdown the content uses
+// and plain text for meta descriptions.
 
 // **bold**, ### heading and [label](url), the only markdown the content uses.
 export const parseText = (text = '', { linkClass = 'underline', headingClass = '' } = {}) => (text || '')
@@ -17,21 +17,6 @@ export const plainText = (text = '', max = 160) => {
   if (plain.length <= max) { return plain }
   const cut = plain.slice(0, max - 1)
   return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length)}…`
-}
-
-const hasOrder = item => item?.attributes?.Order !== undefined && item.attributes.Order !== null &&
-  item.attributes.Order !== '' && item.attributes.Order !== 0
-
-// Items with an Order first (sorted by `compare`), items without one after, in API order.
-export const sortByOrder = (items = [], direction = 'asc') => {
-  const list = Array.isArray(items) ? items : []
-  const ordered = list.filter(hasOrder)
-  const rest = list.filter(item => !hasOrder(item))
-  ordered.sort((a, b) => {
-    const diff = parseInt(a.attributes.Order, 10) - parseInt(b.attributes.Order, 10)
-    return direction === 'asc' ? diff : -diff
-  })
-  return [...ordered, ...rest]
 }
 
 // A project text opens with a bold heading like **FOOD CHAIN PROJECT (2013-PRESENT)**.
