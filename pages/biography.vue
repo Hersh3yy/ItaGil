@@ -2,7 +2,7 @@
     <div class="flex flex-col lg:flex-row justify-center items-center lg:items-start">
         <h1 class="sr-only">Biography of Itamar Gilboa</h1>
         <div class="pb-[5%] overflow-hidden max-w-xs lg:mr-10 grow">
-            <NuxtImg v-if="biographyImage" preset="artwork" :src="biographyImage" alt="Portrait of Itamar Gilboa" sizes="320px" />
+            <ArtworkImage v-if="biographyImage" :src="biographyImage" alt="Portrait of Itamar Gilboa" sizes="320px" />
         </div>
         <!-- eslint-disable-next-line vue/no-v-html -- Itamar's own CMS text, light markdown turned into tags -->
         <div class="text-left wrap-break-word whitespace-pre-wrap lg:w-3/4 lg:max-w-2xl lg:pr-7" v-html="biographyText" />

@@ -13,8 +13,8 @@ v-if="article.attributes.URL" :href="article.attributes.URL" target="_blank"
                 </div>
             </div>
             <div v-for="(image, j) in article.attributes.Images.data" :key="j">
-                <NuxtImg
-preset="artwork" :src="image.attributes.url" loading="lazy" sizes="xs:100vw sm:100vw md:820px" class="pt-2"
+                <ArtworkImage
+:src="image.attributes.url" loading="lazy" sizes="100vw sm:100vw md:820px" class="pt-2"
                     :alt="image.attributes.alternativeText || `${article.attributes.Title?.trim()}, image ${j + 1}`" />
             </div>
             <br >

@@ -13,11 +13,10 @@
       class="absolute w-full h-full duration-700 transition-opacity ease-in-out"
       :class="{ 'opacity-0': index !== currentIndex }"
     >
-      <NuxtImg
-        preset="artwork"
+      <ArtworkImage
         :src="image.attributes.Image.data.attributes.url"
         :alt="image.attributes.Image.data.attributes.alternativeText || `Artwork by Itamar Gilboa, slide ${index + 1}`"
-        sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
+        sizes="100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
         :loading="index === 0 ? 'eager' : 'lazy'"
         :fetchpriority="index === 0 ? 'high' : 'auto'"
         class="object-cover w-full h-full"

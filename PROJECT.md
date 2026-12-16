@@ -132,3 +132,7 @@ Grounded in the audit (file:line). Highest-value first.
 - The pages had their own sorting: news lowest number first, projects highest first, and order 0 last. VAMS numbers a dragged list from 0, so the item dragged to the top would have landed at the bottom. `sortByOrder` is gone: news, projects and slides show in the order of the list in VAMS.
 - **Goes live only together with one renumbering in VAMS**, backup first: the imported numbers are still Strapi's (projects run the other way, three news items have 0, news 14 and 15 sit too low). Without it the project list is upside down.
 - Checked with a production build against a local stand-in for VAMS: in the live order all three lists match the live site, and after a drag the top item is on top. All 18 pages hold every text, link, video and picture Strapi has. `vams-cms` still has the old sorting, so ship this branch, not that one.
+
+### 2026-12-17 — live and new compared side by side (branch `seo-improvements`)
+- All 18 pages captured from the live site and a production build, desktop and phone: same texts, pictures, links and videos, and the same layout on desktop.
+- Two picture problems found and fixed. The gallery used the size prefix `xs:`, which @nuxt/image 2 ignores, so phones got pictures half as sharp as needed; sizes now start without a prefix (`100vw lg:50vw ...`). One scan of 282 megapixels (World of Plenty, picture 5) is too large for the image service and showed as broken; the new atom `ArtworkImage` shows the original file when resizing fails. Not tried on Netlify's image service.

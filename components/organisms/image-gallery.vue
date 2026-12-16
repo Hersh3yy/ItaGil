@@ -1,9 +1,9 @@
 <template>
     <div class="grid w-full lg:w-1/2 grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-1 2xl:gap-6 auto-rows-min">
         <button v-for="(image, index) in imageLinks" :key="index" type="button" :aria-label="`Open ${altFor(image, index)}`" class="relative cursor-pointer aspect-square" @click="expandImage(index)">
-            <NuxtImg
-preset="artwork" :src="image.attributes.url" :alt="altFor(image, index)" loading="lazy"
-                sizes="xs:100vw lg:50vw xl:25vw 2xl:17vw"
+            <ArtworkImage
+:src="image.attributes.url" :alt="altFor(image, index)" loading="lazy"
+                sizes="100vw lg:50vw xl:25vw 2xl:17vw"
                 class="absolute inset-0 w-full h-full object-cover rounded-lg pb-4 px-4 md:mx-0" />
         </button>
     </div>
@@ -12,8 +12,8 @@ preset="artwork" :src="image.attributes.url" :alt="altFor(image, index)" loading
 v-if="expandedImage" class="fixed inset-0 bg-black/90 flex items-center justify-center"
         @click="collapseImage" @keydown.left="previousImage" @keydown.right="nextImage">
         <div>
-            <NuxtImg
-preset="artwork" :src="expandedImage.attributes.url" :alt="altFor(expandedImage, currentIndex)" sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
+            <ArtworkImage
+:src="expandedImage.attributes.url" :alt="altFor(expandedImage, currentIndex)" sizes="100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
                 class="w-full h-auto max-h-screen object-contain" />
             <div class="absolute top-1/2 -mt-4 left-4 cursor-pointer" @click.stop="previousImage">
                 <svg class="w-8 h-8 text-white" viewBox="0 0 24 24">
