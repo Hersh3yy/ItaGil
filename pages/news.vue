@@ -14,7 +14,7 @@ v-if="article.attributes.URL" :href="article.attributes.URL" target="_blank"
             </div>
             <div v-for="(image, j) in article.attributes.Images.data" :key="j">
                 <ArtworkImage
-:src="image.attributes.url" loading="lazy" sizes="100vw sm:100vw md:820px" class="pt-2"
+:src="image.attributes.url" :original="image.attributes" :loading="i || j ? 'lazy' : 'eager'" sizes="100vw sm:100vw md:820px" class="pt-2"
                     :alt="image.attributes.alternativeText || `${article.attributes.Title?.trim()}, image ${j + 1}`" />
             </div>
             <br >

@@ -136,3 +136,4 @@ Grounded in the audit (file:line). Highest-value first.
 ### 2026-12-17 — live and new compared side by side (branch `seo-improvements`)
 - All 18 pages captured from the live site and a production build, desktop and phone: same texts, pictures, links and videos, and the same layout on desktop.
 - Two picture problems found and fixed. The gallery used the size prefix `xs:`, which @nuxt/image 2 ignores, so phones got pictures half as sharp as needed; sizes now start without a prefix (`100vw lg:50vw ...`). One scan of 282 megapixels (World of Plenty, picture 5) is too large for the image service and showed as broken; the new atom `ArtworkImage` shows the original file when resizing fails. Not tried on Netlify's image service.
+- Pictures in the news and biography pages now keep their space free while loading (`original` on `ArtworkImage`), so the page no longer jumps: layout shift on news went from 0.56 (live, phone) to 0. The first news picture loads straight away.
