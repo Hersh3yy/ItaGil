@@ -89,7 +89,7 @@ Grounded in the audit (file:line). Highest-value first.
 - [ ] Contact form: honeypot + rate-limit (README's own MVP TODO) <!-- id:f2 -->
 - [x] Centralise the Strapi base URL in `runtimeConfig.public` instead of hardcoding in 5 files — done: `NUXT_PUBLIC_CMS_BASE_URL`, defaults to Strapi <!-- id:f3 -->
 - [x] Replace the render-blocking Font Awesome CDN with inline SVGs (`UiIcon`); Carrois Gothic from the head with `display=swap`; Open Sans dropped — done 14 Dec <!-- id:f4 -->
-- [ ] Decide one analytics stack (Umami vs the buggy GA plugin) and delete the other <!-- id:f5 -->
+- [x] One analytics stack: Umami stays, the Google Analytics plugin is gone — done 24 Dec <!-- id:f5 -->
 - [ ] Remove the dead code: `sortedApiSlides`, the `lodash.partition` mismatch, unused assets, the stray backtick <!-- id:f6 -->
 - [x] **Strategic:** move this site off Strapi onto **VAMS** (code done 2026-09-29, branch `vams-cms`; prod cut-over pending, see diary) — one CMS for all of Itamar's content, under your control, off GoDaddy. Base URL is already env-driven (`f3`); remaining work = seed VAMS with his entry types + content, then add a Strapi→VAMS response-shape adapter in the fetches <!-- id:f7 -->
 
@@ -137,3 +137,7 @@ Grounded in the audit (file:line). Highest-value first.
 - All 18 pages captured from the live site and a production build, desktop and phone: same texts, pictures, links and videos, and the same layout on desktop.
 - Two picture problems found and fixed. The gallery used the size prefix `xs:`, which @nuxt/image 2 ignores, so phones got pictures half as sharp as needed; sizes now start without a prefix (`100vw lg:50vw ...`). One scan of 282 megapixels (World of Plenty, picture 5) is too large for the image service and showed as broken; the new atom `ArtworkImage` shows the original file when resizing fails. Not tried on Netlify's image service.
 - Pictures in the news and biography pages now keep their space free while loading (`original` on `ArtworkImage`), so the page no longer jumps: layout shift on news went from 0.56 (live, phone) to 0. The first news picture loads straight away.
+
+### 2026-12-24 — ready for the first Netlify build (branch `seo-improvements`)
+- The VAMS key was read in `nuxt.config.ts` at build time, so it was written into the server bundle; Netlify's secret scan stops such a build. `cmsApiKey` is now empty in the config and Nuxt fills it from `NUXT_CMS_API_KEY` when the server runs. So the variable must be available to Functions on Netlify, not only to builds.
+- Google Analytics removed (it sets cookies, and the site has no consent question). Umami is the only tracking, same site id as the live site.

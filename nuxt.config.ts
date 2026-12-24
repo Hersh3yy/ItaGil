@@ -70,12 +70,13 @@ export default defineNuxtConfig({
       resendToEmail: process.env.RESEND_TO_EMAIL || 'gilboaitamar@gmail.com',
       // Content comes from VAMS through server/api/cms, so the key stays server-side.
       cmsBaseUrl: process.env.NUXT_CMS_BASE_URL || 'https://app.use-vams.me',
-      cmsApiKey: process.env.NUXT_CMS_API_KEY,
+      // Left empty on purpose: Nuxt fills it from NUXT_CMS_API_KEY when the server runs.
+      // Read here, the key would end up in the built files and Netlify's secret scan stops the build.
+      cmsApiKey: '',
       // Public keys (exposed to client-side)
       public: {
           // Canonical links, Open Graph addresses and the sitemap use this.
-          siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://itamargilboa.com',
-          gtagId: 'G-EDC8N050NM'
+          siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://itamargilboa.com'
       }
   },
 
