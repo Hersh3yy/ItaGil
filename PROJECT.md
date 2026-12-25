@@ -141,3 +141,8 @@ Grounded in the audit (file:line). Highest-value first.
 ### 2026-12-24 — ready for the first Netlify build (branch `seo-improvements`)
 - The VAMS key was read in `nuxt.config.ts` at build time, so it was written into the server bundle; Netlify's secret scan stops such a build. `cmsApiKey` is now empty in the config and Nuxt fills it from `NUXT_CMS_API_KEY` when the server runs. So the variable must be available to Functions on Netlify, not only to builds.
 - Google Analytics removed (it sets cookies, and the site has no consent question). Umami is the only tracking, same site id as the live site.
+
+### 2026-12-25 — headings in the texts are visible (branch `seo-improvements`, not pushed)
+- `### heading` came out in the same size as normal text (the class `text-bold` does not exist). `parseText` now makes it an `<h2>`, larger, with its own space, for project texts and the biography. No text uses one yet.
+- Rule agreed with Hiren: VAMS stores values, this site decides how they look. So hints per field go in VAMS, formatting stays here.
+- Checked with a production build: made-up headings on a project and the biography, desktop and phone; with today's content all 18 pages have the same markup as the live site.

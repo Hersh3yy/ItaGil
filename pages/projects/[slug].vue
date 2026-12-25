@@ -31,7 +31,7 @@ if (!apiProject.value) {
 }
 
 const projectTitle = computed(() => apiProject.value?.attributes?.Title?.trim() || '')
-const projectText = computed(() => parseText(apiProject.value?.attributes?.Text, { headingClass: 'text-bold' }))
+const projectText = computed(() => parseText(apiProject.value?.attributes?.Text))
 const projectImages = computed(() => apiProject.value?.attributes?.Images?.data || [])
 
 usePageSeo({

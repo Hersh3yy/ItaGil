@@ -2,9 +2,10 @@
 // and plain text for meta descriptions.
 
 // **bold**, ### heading and [label](url), the only markdown the content uses.
-export const parseText = (text = '', { linkClass = 'underline', headingClass = '' } = {}) => (text || '')
+// The line breaks after a heading go: the text keeps its breaks, and the heading brings its own space.
+export const parseText = (text = '', { linkClass = 'underline' } = {}) => (text || '')
   .replace(/\[([^[]+)\]\(([^()]+)\)/g, `<a href="$2" class="${linkClass}">$1</a>`)
-  .replace(/###\s(.+)$/gm, headingClass ? `<h3 class="${headingClass}">$1</h3>` : '<h3>$1</h3>')
+  .replace(/###\s(.+)$[\r\n]*/gm, '<h2 class="text-xl font-bold mb-2">$1</h2>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 
 // Plain text, cut at a word boundary: for meta descriptions.
